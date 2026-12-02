@@ -7,29 +7,116 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#171413;color:#EFEAE6;
-       font-family:Calibri,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:17px}
-  .box{text-align:center}
-  .spin{width:42px;height:42px;border-radius:50%;border:4px solid #3A3330;border-top-color:#C74634;margin:0 auto 16px;animation:s 1s linear infinite}
+  :root{--bg:#0f0c0b;--card:#1b1716;--line:#3a3330;--ink:#EFEAE6;--mute:#B9AFA9;--red:#C74634;--coral:#E8735F;--serif:Cambria,'Iowan Old Style',Georgia,serif}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.55 Calibri,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    background:radial-gradient(900px 520px at 10% -10%,rgba(199,70,52,.30),transparent 60%),radial-gradient(800px 520px at 100% 0%,rgba(63,161,156,.22),transparent 60%),radial-gradient(700px 500px at 55% 115%,rgba(167,139,250,.18),transparent 60%),var(--bg)}
+  #net{position:fixed;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+  .wrap{position:relative;max-width:1100px;margin:0 auto;padding:28px 22px 40px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .top a{color:var(--mute);text-decoration:none;font-size:13.5px}.top a:hover{color:#fff}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff}.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#C74634,#8F2B1F);display:grid;place-items:center;font-size:11px;font-weight:800}
+  .eye{margin-top:70px;font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--coral);display:flex;align-items:center;gap:8px}
+  .eye i{width:8px;height:8px;border-radius:50%;background:#FF6B5B;animation:p 1.4s infinite}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(255,107,91,.7)}70%{box-shadow:0 0 0 10px rgba(255,107,91,0)}100%{box-shadow:0 0 0 0 rgba(255,107,91,0)}}
+  h1{font-family:var(--serif);font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:12px 0 14px;color:#fff;max-width:17ch}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#E8735F,#F472B6,#A78BFA,#38BDF8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:18px;color:var(--mute);max-width:62ch;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+  .chips span{font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid;background:rgba(0,0,0,.25)}
+  .go{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:700;color:#fff;cursor:pointer;
+    background:linear-gradient(90deg,#C74634,#E8735F);box-shadow:0 10px 34px rgba(232,115,95,.38);text-decoration:none}
+  .go:hover{filter:brightness(1.08)}.go[disabled]{opacity:.7;cursor:wait}
+  .who{margin-left:14px;color:var(--mute);font-size:13.5px}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:54px}
+  .st{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(27,23,22,.78);backdrop-filter:blur(2px)}
+  .st .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:10px}
+  .st b{display:block;font-family:var(--serif);font-size:18px;color:#fff;margin-bottom:4px}.st p{margin:0;color:var(--mute);font-size:14px}
+  .sec{margin:46px 0 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:700}
+  .uc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .u{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(27,23,22,.78);border-top:3px solid var(--c)}
+  .u small{color:var(--c);font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+  .u b{display:block;font-family:var(--serif);font-size:19px;color:#fff;margin:4px 0}.u p{margin:0;color:var(--mute);font-size:14px}
+  .foot{margin-top:40px;color:#8c827c;font-size:12.5px}
+  .unlock{display:none;position:fixed;inset:0;background:rgba(15,12,11,.92);place-items:center;z-index:5}
+  .unlock.on{display:grid}.spin{width:42px;height:42px;border-radius:50%;border:4px solid #3A3330;border-top-color:#C74634;margin:0 auto 14px;animation:s 1s linear infinite}
   @keyframes s{to{transform:rotate(360deg)}}
+  @media (max-width:820px){#net{opacity:.18}.steps,.uc{grid-template-columns:1fr}.eye{margin-top:40px}.who{display:block;margin:12px 0 0}}
 </style>
 </head>
 <body>
-<div class="box"><div class="spin"></div><p>Unlocking&hellip;</p></div>
+<canvas id="net"></canvas>
+<div class="wrap">
+  <div class="top"><div class="brand"><div class="logo">FMW</div>FMW Next · AI Command Center</div><a href="/">&larr; FMW Next home</a></div>
+
+  <div class="eye"><i></i>AI FOR ORACLE FUSION MIDDLEWARE</div>
+  <h1>Watch <em>11 AI models</em> learn a middleware estate, live</h1>
+  <p class="lede">When you sign in, the AI trains in your browser on a week of WebLogic and SOA telemetry, logs and orders. Then it finds the problems people miss, explains them and recommends a safe fix. Nothing is pre-computed.</p>
+  <div class="chips">
+    <span style="color:#3FA19C;border-color:#3FA19C">Machine learning</span>
+    <span style="color:#E8735F;border-color:#E8735F">Deep learning</span>
+    <span style="color:#38BDF8;border-color:#38BDF8">Language AI</span>
+    <span style="color:#D9A441;border-color:#D9A441">Time-series forecasting</span>
+    <span style="color:#818CF8;border-color:#818CF8">Graph AI</span>
+    <span style="color:#F472B6;border-color:#F472B6">Generative AI agent</span>
+  </div>
+  <button class="go" id="go" type="button">Sign in to train the models &rarr;</button><span class="who" id="who">Members only · use your FMW Next login</span>
+
+  <div class="steps">
+    <div class="st"><div class="n" style="background:rgba(232,115,95,.18);color:#E8735F">1</div><b>Sign in</b><p>Use your FMW Next login. The page is encrypted and opens only for members.</p></div>
+    <div class="st"><div class="n" style="background:rgba(167,139,250,.18);color:#C084FC">2</div><b>Train the models</b><p>Neural networks, tree ensembles, language and graph models learn the estate in about 20 seconds.</p></div>
+    <div class="st"><div class="n" style="background:rgba(63,161,156,.18);color:#3FA19C">3</div><b>See what the AI finds</b><p>Three real-world use cases, each with the customer benefit, the Oracle benefit and how a customer adopts it.</p></div>
+  </div>
+
+  <div class="sec">What the AI works on</div>
+  <div class="uc">
+    <div class="u" style="--c:#FF6B5B"><small>Use case 1 · Order to cash</small><b>Where did my orders go?</b><p>Paid web orders silently fail before reaching the ERP. The AI finds them, explains why and decides which are safe to retry.</p></div>
+    <div class="u" style="--c:#D9A441"><small>Use case 2 · Operations</small><b>Why are orders slowing down?</b><p>A server slowly runs out of resources. The AI spots it early, predicts when it breaks and traces the root cause.</p></div>
+    <div class="u" style="--c:#38BDF8"><small>Use case 3 · Modernization</small><b>What moves to OCI first?</b><p>The AI scores each middleware domain for cloud readiness and estimates the effort.</p></div>
+  </div>
+  <div class="foot">Lab sandbox on a sample estate. Runs entirely in your browser: no data is sent anywhere.</div>
+</div>
+<div class="unlock" id="unlock"><div style="text-align:center"><div class="spin"></div><p>Unlocking the AI&hellip;</p></div></div>
+
 <script src="/assets/fmw-crypto.js"></script>
 <script>
-  (async function () {
-    var back = "/login.html?next=" + encodeURIComponent(location.pathname + location.hash);
-    var keys = FMW.load();
-    if (!keys) { location.replace(back); return; }
+(function () {
+  var here = location.pathname;
+  var go = document.getElementById("go"), who = document.getElementById("who");
+  function keys() { try { return window.FMW && FMW.load(); } catch (e) { return null; } }
+  async function start() {
+    var k = keys();
+    if (!k) { location.href = "/login.html?next=" + encodeURIComponent(here + "#train"); return; }
+    go.disabled = true; document.getElementById("unlock").classList.add("on");
     try {
-      var html = FMW.text(await FMW.decryptFile("content.enc", keys.k));
+      var html = FMW.text(await FMW.decryptFile("content.enc", k.k));
       document.open(); document.write(html); document.close();
     } catch (e) {
-      FMW.clear();
-      location.replace(back + "&error=1");
+      try { FMW.clear(); } catch (x) {}
+      location.replace("/login.html?error=1&next=" + encodeURIComponent(here + "#train"));
     }
-  })();
+  }
+  if (keys()) { go.innerHTML = "Train the models &rarr;"; who.textContent = "You are signed in"; }
+  go.addEventListener("click", start);
+  if (location.hash === "#train" && keys()) start();
+
+  /* decorative background: a slowly firing neural network */
+  var c = document.getElementById("net"), g = c.getContext("2d"), cols = ["#3FA19C", "#E8735F", "#38BDF8", "#D9A441", "#A78BFA", "#F472B6"], N = [], P = [];
+  function size() { var d = window.devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; g.setTransform(d, 0, 0, d, 0, 0);
+    N = []; var L = [5, 8, 8, 5], W = innerWidth, H = innerHeight;
+    L.forEach(function (n, j) { for (var q = 0; q < n; q++) N.push({ j: j, x: W * (0.56 + j * 0.13), y: H * (0.2 + (q + 0.5) * 0.6 / n) }); }); }
+  size(); addEventListener("resize", size);
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function frame(t) {
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    N.forEach(function (a) { N.forEach(function (b) { if (b.j === a.j + 1) { g.strokeStyle = "rgba(185,175,169,.07)"; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } }); });
+    if (!reduce && P.length < 26 && Math.random() < 0.3) { var a = N[Math.floor(Math.random() * N.length)], nx = N.filter(function (b) { return b.j === a.j + 1; }); if (nx.length) P.push({ a: a, b: nx[Math.floor(Math.random() * nx.length)], s: t, c: cols[Math.floor(Math.random() * cols.length)] }); }
+    P = P.filter(function (p) { var f = (t - p.s) / 900; if (f > 1) return false; g.fillStyle = p.c; g.shadowColor = p.c; g.shadowBlur = 12; g.beginPath(); g.arc(p.a.x + (p.b.x - p.a.x) * f, p.a.y + (p.b.y - p.a.y) * f, 2.4, 0, 7); g.fill(); g.shadowBlur = 0; return true; });
+    N.forEach(function (a, i) { g.strokeStyle = cols[a.j % cols.length]; g.globalAlpha = .55; g.fillStyle = "#0f0c0b"; g.beginPath(); g.arc(a.x, a.y, 5, 0, 7); g.fill(); g.stroke(); g.globalAlpha = 1; });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
