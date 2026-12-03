@@ -91,6 +91,13 @@
     try {
       var html = FMW.text(await FMW.decryptFile("content.enc", k.k));
       document.open(); document.write(html); document.close();
+      try {                                   // a sign-out button on every page of the Command Center
+        var so = document.createElement("a");
+        so.href = "/login.html?logout=1"; so.textContent = "Sign out"; so.title = "Sign out of FMW Next";
+        so.setAttribute("style", "position:fixed;right:16px;bottom:16px;z-index:40;padding:8px 16px;border-radius:999px;background:#211C1A;border:1px solid #3A3330;color:#EFEAE6;font:600 13px Calibri,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)");
+        so.addEventListener("click", function () { try { FMW.clear(); } catch (x) {} });
+        document.body.appendChild(so);
+      } catch (x) {}
     } catch (e) {
       try { FMW.clear(); } catch (x) {}
       location.replace("/login.html?error=1&next=" + encodeURIComponent(here + "#train"));
