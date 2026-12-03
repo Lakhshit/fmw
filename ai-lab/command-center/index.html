@@ -82,6 +82,7 @@
 <script>
 (function () {
   var here = location.pathname;
+  if (location.hash === "#live") { try { localStorage.setItem("fmw_live", "1"); } catch (e) {} }   // presenter's browser: remember it through sign-in
   var go = document.getElementById("go"), who = document.getElementById("who");
   function keys() { try { return window.FMW && FMW.load(); } catch (e) { return null; } }
   async function start() {
