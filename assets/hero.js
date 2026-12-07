@@ -33,9 +33,9 @@
   try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var t1 = document.getElementById("bT1"), t2 = document.getElementById("bT2"), ic = document.getElementById("bIcon");
   var STORIES = [
-    ["Heap leak detected on Server 2", "AIOps: rolling restart suggested", "Resolved: heap back to normal"],
-    ["JDBC pool exhausted on Server 2", "AIOps: slow SQL found, pool tuned", "Resolved: response time normal"],
-    ["Stuck threads on Server 2", "AIOps: thread dumps captured", "Resolved: blocking call fixed"]
+    ["Paid orders not reaching the ERP", "AI: 2 causes found, release linked", "Recovered: safe orders resent"],
+    ["ERP slow: integration timing out", "AI: orders already in ERP held back", "Recovered: 0 shipped twice"],
+    ["New product codes rejected", "AI: fix-first list for the team", "Resolved: orders flowing again"]
   ];
   var i = 0;
   function setState(s) { svg.classList.remove("s-warn", "s-alert", "s-fixed"); if (s) svg.classList.add(s); }
@@ -45,7 +45,7 @@
     t1.textContent = st[0]; t2.textContent = st[1]; ic.textContent = "!";
     setState("s-warn");
     setTimeout(function () { setState("s-alert"); }, 1300);
-    setTimeout(function () { t1.textContent = st[2]; t2.textContent = "Handled automatically by AIOps"; ic.textContent = "✓"; setState("s-fixed"); }, 5200);
+    setTimeout(function () { t1.textContent = st[2]; t2.textContent = "Found by AI, approved by a person"; ic.textContent = "✓"; setState("s-fixed"); }, 5200);
     setTimeout(function () { setState(""); }, 7600);
     setTimeout(run, 13000);
   }
